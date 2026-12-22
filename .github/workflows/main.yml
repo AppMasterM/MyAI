@@ -46,6 +46,9 @@ jobs:
       - name: Sync web files into Android
         run: npx cap sync android
 
+      - name: Generate MyAI App Icon
+        run: npx --yes @capacitor/assets generate --android
+
       - name: Restore and verify release keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
